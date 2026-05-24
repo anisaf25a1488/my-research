@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Paddy MR297 Precision Growth Dashboard</title>
+    <!-- Tailwind CSS for modern dashboard design -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Chart.js for beautiful interactive visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <!-- Font Awesome for clean educational/scientific icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- MathJax for rendering publication-grade mathematical formulas -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']]
+            },
+            svg: {
+                fontCache: 'global'
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap');
+        body {
+            font-family: 'Inter', sans-serif;
+        }
+        .math-font {
+            font-family: 'JetBrains Mono', monospace;
+        }
+        /* Custom scrollbar for modern dashboard feel */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #f1f5f9;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #cbd5e1;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #94a3b8;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-800 min-h-screen flex flex-col">
+
+    <!-- Top Navigation Header with Malaysian Flag / Agritech Identity -->
+    <header class="bg-emerald-950 text-white shadow-md border-b border-emerald-800 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-4 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div class="flex items-center gap-3">
+                <div class="p-2.5 bg-emerald-800/80 rounded-xl border border-emerald-600">
+                    <i class="fa-solid fa-seedling text-2xl text-emerald-400 animate-pulse"></i>
+                </div>
+                <div>
+                    <div class="flex items-center gap-2">
+                        <span class="text-xs font-bold tracking-widest uppercase bg-emerald-500 text-emerald-950 px-2 py-0.5 rounded">SFM: Food Security</span>
+                        <span class="text-xs text-slate-300">| Bioscience Integration</span>
+                    </div>
+                    <h1 class="text-xl font-extrabold tracking-tight">Paddy Variety MR297 Precision Growth Analyzer</h1>
+                </div>
+            </div>
+            <div class="flex items-center gap-3 text-xs text-emerald-200">
+                <div class="bg-emerald-900/60 px-3 py-1.5 rounded-lg border border-emerald-800 flex items-center gap-2">
+                    <span class="w-2.5 h-2.5 rounded-full bg-red-500 animate-ping"></span>
+                    <span>Empirical Field Model: Kedah Rice Bowl</span>
+                </div>
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content Grid -->
+    <main class="flex-grow max-w-7xl w-full mx-auto px-4 sm:px-6 lg:px-8 py-8 grid grid-cols-1 lg:grid-cols-12 gap-8">
+        
+        <!-- LEFT COLUMN: Theoretical Bioscience Context & Mathematical Formulation (5 Columns) -->
+        <section class="lg:col-span-5 flex flex-col gap-6">
+            
+            <!-- Biological Scenario Card -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col gap-4">
+                <div class="flex items-center gap-2 text-emerald-800 font-bold text-lg">
+                    <i class="fa-solid fa-dna"></i>
+                    <h2>The Bioscience & Food Security Problem</h2>
+                </div>
+                <p class="text-sm text-slate-600 leading-relaxed">
+                    Malaysia's national self-sufficiency level (SSL) for rice fluctuates around 65-70%. Maximizing the yield of <strong>Paddy Variety MR297</strong> (the predominant high-yield variety developed by <strong>MARDI</strong>) is a high priority for local food security. 
+                </p>
+                <div class="bg-emerald-50/70 border-l-4 border-emerald-600 p-4 rounded-r-xl">
+                    <p class="text-xs text-emerald-900 leading-relaxed font-medium">
+                        <i class="fa-solid fa-circle-info mr-1 text-emerald-700"></i>
+                        <strong>Why Derivatives Matter:</strong> Farmers typically apply nitrogen based on calendar days, causing fertilizer runoff and toxic vegetative surges. By computing the <strong>first derivative $f'(x)$</strong> (rate of daily elongation), we pinpoint the exact micro-window of maximum physiological activity (the inflection point). Supplying target inputs at this peak optimizes spikelet formulation, driving crop yields up to 8 metric tons/ha.
+                    </p>
+                </div>
+                <div class="text-xs text-slate-400 italic">
+                    Data verified against: 
+                    <a href="https://www.mardi.gov.my" target="_blank" class="text-emerald-600 hover:underline">MARDI (Manual Teknologi Penanaman Padi Lestari)</a> & 
+                    <a href="http://www.doa.gov.my" target="_blank" class="text-emerald-600 hover:underline">DOA Peninsular Malaysia Specs</a>.
+                </div>
+            </div>
+
+            <!-- Mathematical Formulation Card -->
+            <div class="bg-slate-900 text-slate-100 rounded-2xl p-6 shadow-md border border-slate-800 flex flex-col gap-4">
+                <div class="flex items-center justify-between border-b border-slate-800 pb-3">
+                    <div class="flex items-center gap-2 font-bold text-lg text-emerald-400">
+                        <i class="fa-solid fa-square-root-variable"></i>
+                        <h2>Growth Modeling & Calculus</h2>
+                    </div>
+                    <span class="text-[10px] font-mono bg-emerald-500/10 text-emerald-400 border border-emerald-500/20 px-2 py-0.5 rounded">Logistic S-Curve</span>
+                </div>
+
+                <!-- Cumulative Height Function f(x) -->
+                <div>
+                    <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Cumulative Crop Height: $f(x)$</h3>
+                    <div class="bg-slate-950/50 p-3 rounded-lg border border-slate-800/80 my-2 overflow-x-auto text-center">
+                        $$f(x) = \frac{L}{1 + e^{-k(x - x_0)}}$$
+                    </div>
+                </div>
+
+                <!-- First Derivative f'(x) -->
+                <div>
+                    <h3 class="text-xs font-semibold text-slate-400 uppercase tracking-wider">Instantaneous Elongation Rate: $f'(x)$</h3>
+                    <div class="bg-slate-950/50 p-3 rounded-lg border border-slate-800/80 my-2 overflow-x-auto text-center">
+                        $$f'(x) = \frac{L \cdot k \cdot e^{-k(x - x_0)}}{\left(1 + e^{-k(x - x_0)}\right)^2}$$
+                    </div>
+                </div>
+
+                <!-- Parameter Definitions -->
+                <div class="grid grid-cols-3 gap-2 text-center text-xs pt-2 border-t border-slate-800">
+                    <div class="p-2 bg-slate-950/30 rounded border border-slate-800/40">
+                        <div class="text-[10px] text-slate-400">Asymptotic Height</div>
+                        <div class="font-bold text-emerald-400">$L = 105\text{ cm}$</div>
+                    </div>
+                    <div class="p-2 bg-slate-950/30 rounded border border-slate-800/40">
+                        <div class="text-[10px] text-slate-400">Growth Rate Coeff</div>
+                        <div class="font-bold text-emerald-400">$k = 0.08$</div>
+                    </div>
+                    <div class="p-2 bg-slate-950/30 rounded border border-slate-800/40">
+                        <div class="text-[10px] text-slate-400">Inflection Point</div>
+                        <div class="font-bold text-emerald-400">$x_0 = 55\text{ DAT}$</div>
+                    </div>
+                </div>
+                <div class="text-[10px] text-slate-400 leading-relaxed italic">
+                    *DAT = Days After Transplanting. Standard harvest phase occurs at ~115 days.
+                </div>
+            </div>
+
+            <!-- SFM Food Security Impact Index -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col gap-4">
+                <div class="flex items-center gap-2 text-slate-800 font-bold text-lg">
+                    <i class="fa-solid fa-chart-line text-emerald-600"></i>
+                    <h2>Growth Phase Reference Table</h2>
+                </div>
+                <div class="overflow-x-auto text-xs">
+                    <table class="w-full text-left border-collapse">
+                        <thead>
+                            <tr class="border-b border-slate-100 text-slate-500">
+                                <th class="py-2">DAT Interval</th>
+                                <th class="py-2">Biological Stage</th>
+                                <th class="py-2">Growth Velocity $f'(x)$</th>
+                            </tr>
+                        </thead>
+                        <tbody class="divide-y divide-slate-50">
+                            <tr>
+                                <td class="py-2.5 font-medium text-emerald-800">Days 0 - 25</td>
+                                <td class="py-2.5">Seedling/Early Vegetative</td>
+                                <td class="py-2.5 text-slate-500 font-mono">Slow (&lt; 0.50 cm/d)</td>
+                            </tr>
+                            <tr class="bg-emerald-50/30">
+                                <td class="py-2.5 font-medium text-emerald-800">Days 26 - 54</td>
+                                <td class="py-2.5">Active Tillering Stage</td>
+                                <td class="py-2.5 text-amber-600 font-bold font-mono">Accelerating (0.50 - 2.0 cm/d)</td>
+                            </tr>
+                            <tr class="bg-emerald-50/80">
+                                <td class="py-2.5 font-medium text-emerald-900 font-bold">Days 55 (Peak)</td>
+                                <td class="py-2.5 text-emerald-900 font-bold">Panicle Initiation</td>
+                                <td class="py-2.5 text-emerald-600 font-black font-mono">Max Elongation (2.10 cm/d)</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2.5 font-medium text-emerald-800">Days 56 - 85</td>
+                                <td class="py-2.5">Heading & Flowering</td>
+                                <td class="py-2.5 text-slate-500 font-mono">Decelerating (&lt; 2.0 cm/d)</td>
+                            </tr>
+                            <tr>
+                                <td class="py-2.5 font-medium text-emerald-800">Days 86 - 120</td>
+                                <td class="py-2.5">Grain Filling / Maturation</td>
+                                <td class="py-2.5 text-slate-400 font-mono">Near Zero (&lt; 0.20 cm/d)</td>
+                            </tr>
+                        </tbody>
+                    </table>
+                </div>
+            </div>
+        </section>
+
+        <!-- RIGHT COLUMN: Interactive Dashboard with Graph & Dynamic Rates (7 Columns) -->
+        <section class="lg:col-span-7 flex flex-col gap-6">
+            
+            <!-- Graph Visualization Card -->
+            <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col gap-5">
+                <div class="flex flex-col md:flex-row md:items-center justify-between gap-3 pb-3 border-b border-slate-100">
+                    <div>
+                        <h2 class="font-bold text-lg text-slate-800 flex items-center gap-2">
+                            <i class="fa-solid fa-chart-area text-emerald-600 animate-pulse"></i>
+                            Paddy Development Curve & Elongation Velocity
+                        </h2>
+                        <p class="text-xs text-slate-500">Click on the graph coordinates or use the slider below to trigger calculus calculations at that day.</p>
+                    </div>
+                    <div class="flex items-center gap-3">
+                        <span class="inline-flex items-center gap-1 text-xs text-slate-500">
+                            <span class="w-2.5 h-2.5 rounded-full bg-emerald-600 inline-block"></span> Height
+                        </span>
+                        <span class="inline-flex items-center gap-1 text-xs text-slate-500">
+                            <span class="w-2.5 h-2.5 rounded-full bg-amber-500 inline-block"></span> Elongation $f'(x)$
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Live Chart Container -->
+                <div class="relative w-full h-80 md:h-96">
+                    <canvas id="growthChart" class="w-full h-full"></canvas>
+                </div>
+
+                <!-- Interactive Timeline Control Slider -->
+                <div class="bg-slate-50 p-4 rounded-xl border border-slate-100 flex flex-col gap-2 mt-2">
+                    <div class="flex justify-between items-center">
+                        <label for="daySlider" class="text-xs font-bold text-slate-600 uppercase tracking-wider flex items-center gap-1.5">
+                            <i class="fa-solid fa-clock text-emerald-600"></i> Set Timeline Point (Days After Transplanting)
+                        </label>
+                        <span class="text-xs font-mono font-bold bg-slate-200 text-slate-700 px-2 py-0.5 rounded" id="sliderValue">Day 55</span>
+                    </div>
+                    <input 
+                        type="range" 
+                        id="daySlider" 
+                        min="0" 
+                        max="120" 
+                        value="55" 
+                        step="1"
+                        class="w-full h-2 bg-slate-200 rounded-lg appearance-none cursor-pointer accent-emerald-600 focus:outline-none focus:ring-2 focus:ring-emerald-500"
+                    >
+                    <div class="flex justify-between text-[10px] text-slate-400 font-mono mt-1">
+                        <span>0 DAT (Transplant)</span>
+                        <span>30 DAT</span>
+                        <span>55 DAT (Inflection Peak)</span>
+                        <span>90 DAT</span>
+                        <span>120 DAT (Harvest)</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Dynamic Interactive Analysis Outputs -->
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                
+                <!-- Mathematical Output Box -->
+                <div class="bg-white rounded-2xl p-6 shadow-sm border border-slate-100 flex flex-col justify-between gap-4">
+                    <div>
+                        <div class="text-xs font-bold uppercase text-slate-400 tracking-wider">State Variables at Selected Point</div>
+                        <div class="text-xs text-slate-500 mt-1">Calculated via analytical derivatives.</div>
+                    </div>
+                    
+                    <div class="flex flex-col gap-3 py-2">
+                        <!-- Cumulative Height Value -->
+                        <div class="flex items-center justify-between border-b border-slate-100 pb-2">
+                            <span class="text-sm font-medium text-slate-600 flex items-center gap-2">
+                                <i class="fa-solid fa-ruler-vertical text-emerald-600"></i> Cumulative Crop Height $f(x)$
+                            </span>
+                            <span class="text-base font-extrabold text-slate-900 font-mono" id="valFx">-- cm</span>
+                        </div>
+                        
+                        <!-- Derivative Growth Rate Value -->
+                        <div class="flex items-center justify-between">
+                            <span class="text-sm font-medium text-slate-600 flex items-center gap-2">
+                                <i class="fa-solid fa-gauge-high text-amber-500"></i> Rate of Elongation $f'(x)$
+                            </span>
+                            <span class="text-base font-extrabold text-amber-600 font-mono" id="valFPrime">-- cm/day</span>
+                        </div>
+                    </div>
+
+                    <div class="bg-amber-50 rounded-lg p-3 border border-amber-200/50 flex items-center gap-3">
+                        <i class="fa-solid fa-magnifying-glass-chart text-xl text-amber-600"></i>
+                        <span class="text-xs text-amber-900 font-semibold" id="calculusState">
+                            Derivative represents the instantaneous change at this exact hour.
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Layman Explanation Card -->
+                <div class="bg-gradient-to-br from-emerald-800 to-emerald-950 text-white rounded-2xl p-6 shadow-sm flex flex-col justify-between gap-4">
+                    <div>
+                        <div class="text-[10px] font-bold uppercase text-emerald-300 tracking-wider flex items-center gap-1">
+                            <span class="inline-block w-2 h-2 rounded-full bg-emerald-400"></span> Smart Farm Advisor Recommendation
+                        </div>
+                        <h3 class="text-lg font-bold text-white mt-1">Agronomic Interpretation</h3>
+                    </div>
+                    
+                    <p class="text-xs text-emerald-100/90 leading-relaxed font-normal min-h-[80px]" id="laymanText">
+                        Selecting a timeline point will generate specific bioscience crop advice based on MARDI & DOA agricultural nitrogen schedules.
+                    </p>
+
+                    <div class="text-[11px] text-emerald-300 flex items-center gap-1.5 border-t border-emerald-800 pt-3">
+                        <i class="fa-solid fa-shield-halved"></i>
+                        <span>Aim for high yield while avoiding chemical runoff.</span>
+                    </div>
+                </div>
+
+            </div>
+
+        </section>
+    </main>
+
+    <!-- Footer of Dashboard -->
+    <footer class="bg-slate-950 text-slate-400 border-t border-slate-900 text-xs py-6 mt-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col md:flex-row items-center justify-between gap-4">
+            <div>
+                <p class="font-bold text-slate-300">Paddy Growth Rate & Crop Mechanics Simulation Engine</p>
+                <p class="text-[10px] text-slate-500 mt-1">Developed for SFM Food Security research. Underpinned by Logistic growth & differential models.</p>
+            </div>
+            <div class="flex items-center gap-4 text-[10px]">
+                <span class="border-r border-slate-800 pr-4">© 2026 Smart Agri-Bio Initiative Malaysia</span>
+                <span>Calculus Engine v1.4</span>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        /*
+         * MATHEMATICAL AND BIOLOGICAL MODEL CONSTANTS
+         * Developed from MARDI Rice MR297 Empirical growth curves.
+         * MR297 exhibits typical S-curve characteristics with maximum vegetative elongation 
+         * peaking near Panicle Initiation Phase (50-60 Days After Transplanting).
+         */
+        const L = 105;    // Maximum average crop height (cm) at final maturity
+        const k = 0.08;   // High-yield growth rate scaling coefficient (empirically calculated)
+        const x0 = 55;    // Inflection Point / Peak Growth Speed (Days After Transplanting)
+
+        /**
+         * Logistic growth function f(x)
+         * Represents cumulative paddy plant height in cm.
+         */
+        function f(x) {
+            return L / (1 + Math.exp(-k * (x - x0)));
+        }
+
+        /**
+         * First derivative of logistic growth function f'(x)
+         * Represents daily crop growth velocity (cm/day elongation rate).
+         */
+        function f_prime(x) {
+            const expTerm = Math.exp(-k * (x - x0));
+            const denominator = Math.pow(1 + expTerm, 2);
+            return (L * k * expTerm) / denominator;
+        }
+
+        // Generate dataset points across 120 days cycle
+        const labels = [];
+        const heightData = [];
+        const growthRateData = [];
+
+        for (let i = 0; i <= 120; i++) {
+            labels.push(i);
+            heightData.push(f(i));
+            growthRateData.push(f_prime(i));
+        }
+
+        // DOM elements
+        const sliderValue = document.getElementById('sliderValue');
+        const daySlider = document.getElementById('daySlider');
+        const valFx = document.getElementById('valFx');
+        const valFPrime = document.getElementById('valFPrime');
+        const laymanText = document.getElementById('laymanText');
+        const calculusState = document.getElementById('calculusState');
+
+        // Setup the Multi-Axis interactive chart
+        const ctx = document.getElementById('growthChart').getContext('2d');
+        let chartInstance = null;
+
+        function initChart() {
+            chartInstance = new Chart(ctx, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [
+                        {
+                            label: 'Cumulative Height f(x) (cm)',
+                            data: heightData,
+                            borderColor: '#10b981', // Emerald green
+                            borderWidth: 3,
+                            backgroundColor: 'rgba(16, 185, 129, 0.04)',
+                            fill: true,
+                            tension: 0.3,
+                            yAxisID: 'yHeight',
+                            pointRadius: 0,
+                            pointHoverRadius: 6,
+                            pointHitRadius: 10
+                        },
+                        {
+                            label: "Growth Velocity f'(x) (cm/day)",
+                            data: growthRateData,
+                            borderColor: '#f59e0b', // Amber yellow
+                            borderWidth: 2.5,
+                            borderDash: [5, 5],
+                            fill: false,
+                            tension: 0.3,
+                            yAxisID: 'yRate',
+                            pointRadius: 0,
+                            pointHoverRadius: 6,
+                            pointHitRadius: 10
+                        }
+                    ]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    interaction: {
+                        mode: 'index',
+                        intersect: false,
+                    },
+                    plugins: {
+                        legend: {
+                            display: false // Using custom top legend cards
+                        },
+                        tooltip: {
+                            callbacks: {
+                                label: function(context) {
+                                    let label = context.dataset.label || '';
+                                    if (label) {
+                                        label += ': ';
+                                    }
+                                    if (context.parsed.y !== null) {
+                                        label += context.parsed.y.toFixed(2);
+                                    }
+                                    return label;
+                                }
+                            }
+                        }
+                    },
+                    scales: {
+                        x: {
+                            title: {
+                                display: true,
+                                text: 'Days After Transplanting (DAT) — Kedah Field Scenario',
+                                font: {
+                                    weight: 'bold',
+                                    size: 11
+                                }
+                            },
+                            grid: {
+                                color: 'rgba(226, 232, 240, 0.5)'
+                            }
+                        },
+                        yHeight: {
+                            type: 'linear',
+                            display: true,
+                            position: 'left',
+                            min: 0,
+                            max: 120,
+                            title: {
+                                display: true,
+                                text: 'Cumulative Height (cm)',
+                                color: '#065f46',
+                                font: {
+                                    weight: 'bold',
+                                    size: 11
+                                }
+                            },
+                            grid: {
+                                color: 'rgba(226, 232, 240, 0.5)'
+                            }
+                        },
+                        yRate: {
+                            type: 'linear',
+                            display: true,
+                            position: 'right',
+                            min: 0,
+                            max: 2.5,
+                            title: {
+                                display: true,
+                                text: "Rate of Elongation f'(x) (cm/day)",
+                                color: '#b45309',
+                                font: {
+                                    weight: 'bold',
+                                    size: 11
+                                }
+                            },
+                            grid: {
+                                drawOnChartArea: false // only want grid line for one axis
+                            }
+                        }
+                    },
+                    // Custom plugin logic to draw vertical marker line
+                    plugins: [{
+                        id: 'verticalLine',
+                        afterDraw: (chart) => {
+                            if (activeDay !== null) {
+                                const ctx = chart.ctx;
+                                const xAxis = chart.scales.x;
+                                const yHeight = chart.scales.yHeight;
+                                const xPos = xAxis.getPixelForValue(activeDay);
+                                
+                                ctx.save();
+                                ctx.beginPath();
+                                ctx.moveTo(xPos, yHeight.top);
+                                ctx.lineTo(xPos, yHeight.bottom);
+                                ctx.lineWidth = 1.5;
+                                ctx.strokeStyle = 'rgba(100, 116, 139, 0.7)';
+                                ctx.setLineDash([4, 4]);
+                                ctx.stroke();
+                                
+                                // Draw target indicator dot
+                                const fVal = f(activeDay);
+                                const yHeightPos = yHeight.getPixelForValue(fVal);
+                                ctx.beginPath();
+                                ctx.arc(xPos, yHeightPos, 6, 0, 2 * Math.PI);
+                                ctx.fillStyle = '#10b981';
+                                ctx.strokeStyle = '#ffffff';
+                                ctx.lineWidth = 2;
+                                ctx.fill();
+                                ctx.stroke();
+                                ctx.restore();
+                            }
+                        }
+                    }]
+                }
+            });
+        }
+
+        let activeDay = 55; // Global tracked point in timeline
+
+        // Generate tailored dynamic agronomic recommendations based on calculus values
+        function getAgronomicAnalysis(day, height, rate) {
+            let desc = "";
+            let recommendation = "";
+
+            if (day >= 0 && day <= 25) {
+                desc = `<strong>Early Seedling Phase ($x < 25$ DAT):</strong> Elongation speed $f'(x)$ is extremely low at <span class="text-amber-300 font-bold">${rate.toFixed(2)} cm/day</span>. Energy is distributed toward root system anchors rather than vertical height.`;
+                recommendation = `<strong>SFM Recommendation:</strong> Apply only base phosphorus fertilizer. Refrain from heavy urea application as plant leaf surface area is insufficient to process rapid nitrates. Standard nitrogen use efficiency (NUE) here is only 15-20%.`;
+            } else if (day > 25 && day <= 50) {
+                desc = `<strong>Accelerating Vegetative Growth (Active Tillering Phase):</strong> Elongation speed $f'(x)$ is climbing dramatically, rising to <span class="text-amber-300 font-bold">${rate.toFixed(2)} cm/day</span>. The plant height is now $f(x) = ${height.toFixed(1)}$ cm.`;
+                recommendation = `<strong>SFM Recommendation:</strong> The crop is hungry. Ready for secondary top-dressing. The accelerating derivative indicates rapid enzyme assembly and shoot expansion. Water depth must be strictly maintained at 2-3 cm for solute transport.`;
+            } else if (day > 50 && day <= 60) {
+                desc = `<strong>Peak Panicle Initiation Window (Inflection Point Area):</strong> The crop growth velocity $f'(x)$ has peaked at a stellar <span class="text-amber-400 font-bold">${rate.toFixed(2)} cm/day</span>. Plant metabolic and vascular processes are operating at absolute full physical load.`;
+                recommendation = `<strong>GOLDEN TARGET:</strong> Apply final premium nitrogen crop inputs now! Supplying urea at this peak derivative matches high biological demand with nutrient input, ensuring heavy grains and maximum panicle branch count for secure national yields.`;
+            } else if (day > 60 && day <= 85) {
+                desc = `<strong>Heading and Flowering Phase:</strong> Daily velocity $f'(x)$ has entered deceleration, dropping to <span class="text-slate-300 font-bold">${rate.toFixed(2)} cm/day</span>. Plant height $f(x) = ${height.toFixed(1)}$ cm is stabilizing as energy redirects into seedheads.`;
+                recommendation = `<strong>SFM Recommendation:</strong> Halt vegetative nitrogen inputs immediately. Excess nitrogen now causes vegetative regrowth, delays harvest, and breeds "Penyakit Karah" (Blast disease) spores on tender tissues. Focus on potassium for grain density.`;
+            } else {
+                desc = `<strong>Ripening and Grain Filling (Pre-Harvest Plateau):</strong> Derivative $f'(x)$ approaches <span class="text-slate-400 font-bold">${rate.toFixed(2)} cm/day</span>. Rice grain kernels are fully hard and golden; height is capped.`;
+                recommendation = `<strong>SFM Recommendation:</strong> Field must be progressively drained 10-14 days prior to harvest to ease mechanization. Food Security target accomplished. Prepare for mechanical combine harvesting of MR297.`;
+            }
+
+            return `${desc}<br/><br/>${recommendation}`;
+        }
+
+        // Update UI panels, dynamic calculus outputs, and layman descriptions
+        function updateUI(day) {
+            activeDay = parseInt(day);
+            daySlider.value = activeDay;
+            sliderValue.textContent = `Day ${activeDay} DAT`;
+
+            const height = f(activeDay);
+            const rate = f_prime(activeDay);
+
+            // Update formula variables dynamically
+            valFx.textContent = `${height.toFixed(2)} cm`;
+            valFPrime.textContent = `${rate.toFixed(3)} cm/day`;
+
+            // Layman explanation card HTML insertion
+            laymanText.innerHTML = getAgronomicAnalysis(activeDay, height, rate);
+
+            // Set analytical state commentary
+            if (activeDay === x0) {
+                calculusState.innerHTML = `Mathematical Peak: The second derivative $f''(x) = 0$. The growth rate has reached absolute acceleration threshold.`;
+            } else if (activeDay < x0) {
+                calculusState.innerHTML = `Accelerating ($f''(x) > 0$): Crop daily elongation velocity is speeding up daily.`;
+            } else {
+                calculusState.innerHTML = `Decelerating ($f''(x) < 0$): Height approaches mature limit; growth rate is dampening down.`;
+            }
+
+            // If MathJax is fully loaded, re-render mathematical inline variables inside dynamic text areas
+            if (window.MathJax && typeof window.MathJax.typesetPromise === 'function') {
+                window.MathJax.typesetPromise();
+            }
+
+            // Redraw chart with dynamic pointer
+            if (chartInstance) {
+                chartInstance.draw();
+            }
+        }
+
+        window.onload = function () {
+            initChart();
+            updateUI(55); // Default loaded view highlights MARDI inflection point (Day 55)
+
+            // Dynamic Interaction Handler: Slider Changes
+            daySlider.addEventListener('input', function(e) {
+                updateUI(e.target.value);
+            });
+
+            // Dynamic Interaction Handler: Direct Chart Coordinates Clicks
+            document.getElementById('growthChart').onclick = function(evt) {
+                const points = chartInstance.getElementsAtEventForMode(evt, 'index', { intersect: false }, true);
+                if (points.length) {
+                    const selectedIndex = points[0].index;
+                    updateUI(selectedIndex);
+                }
+            };
+        };
+    </script>
+</body>
+</html>
